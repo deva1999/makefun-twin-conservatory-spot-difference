@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Twin Conservatory — Spot the Difference</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="stage">
+  <header id="topbar">
+    <div id="brand">
+      <h1>The Twin Conservatory</h1>
+      <p id="tagline">Six glasshouses. Fifty-seven quiet changes. Find every one.</p>
+    </div>
+    <div id="meters" aria-live="polite">
+      <div class="meter" id="remainMeter">
+        <span class="meterLabel">Still hidden</span>
+        <span class="meterValue" id="remainValue">7</span>
+        <span class="meterSub" id="foundValue">0 found</span>
+      </div>
+      <div class="meter" id="timeMeter">
+        <span class="meterLabel">Lantern light</span>
+        <span class="meterValue" id="timeValue">2:30</span>
+        <span class="meterSub" id="timeSub">before dusk</span>
+      </div>
+      <div class="meter" id="scoreMeter">
+        <span class="meterLabel">Score</span>
+        <span class="meterValue" id="scoreValue">0</span>
+        <span class="meterSub" id="streakValue">no streak yet</span>
+      </div>
+    </div>
+  </header>
+
+  <section id="levelBar">
+    <div id="levelName">Glasshouse 1 of 6 · Dawn Fernery</div>
+    <div id="levelPips" aria-label="Campaign progress"></div>
+    <div id="diffPips" aria-label="Differences found"></div>
+  </section>
+
+  <section id="panels">
+    <figure class="panelWrap">
+      <figcaption><span class="panelTag">LEFT</span> The garden as it was</figcaption>
+      <canvas id="panelLeft" width="560" height="420"></canvas>
+    </figure>
+    <div id="spine" aria-hidden="true">
+      <div id="spineRing"></div>
+      <div id="spineCount">7</div>
+      <div id="spineWord">to find</div>
+    </div>
+    <figure class="panelWrap">
+      <figcaption><span class="panelTag alt">RIGHT</span> The garden as it is</figcaption>
+      <canvas id="panelRight" width="560" height="420"></canvas>
+    </figure>
+  </section>
+
+  <div id="timeTrack"><div id="timeFill"></div></div>
+
+  <footer id="controls">
+    <p id="hintLine">Click either picture where something changed. A wrong click costs 5 seconds of light.</p>
+    <div id="buttons">
+      <button id="hintButton" type="button">Hint <kbd>H</kbd> <span id="hintLeft">×3</span></button>
+      <button id="pauseButton" type="button">Pause <kbd>P</kbd></button>
+      <button id="restartButton" type="button">Restart <kbd>R</kbd></button>
+      <button id="soundButton" type="button">Sound <kbd>M</kbd></button>
+    </div>
+    <p id="keysLine">Keyboard hunt: arrow keys move the brass ring, <kbd>Enter</kbd> marks the spot.</p>
+  </footer>
+
+  <div id="overlay" hidden>
+    <div id="overlayCard">
+      <h2 id="overlayTitle">Glasshouse cleared</h2>
+      <p id="overlayText"></p>
+      <div id="overlayStats"></div>
+      <button id="overlayButton" type="button">Next glasshouse</button>
+    </div>
+  </div>
+</main>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
